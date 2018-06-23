@@ -1,6 +1,8 @@
 Nightlies are currently built with this commit: https://github.com/space-wizards/godot/commit/50c1e1c8739c2c713a2e7949a53fe341c9b559b0
 
-I couldn't manage to get the files in `/home/pjbriers/builds_shared` on the builds server to get symlinked into the web server, so if you want any of the files from there, ask me (PJB).
+The `/home/pjbriers/builds_shared` folder on the builds server is accessible from https://builds.spacestation14.io/ss14_builds/builds_shared/ so you can see what all the files are.
+
+## Mac
 
 Mac builds are currently built with the following bash scripts:
 
@@ -29,3 +31,21 @@ Mono assemblies we depend upon and are copied into the exports (mac):
 * `System.Runtime.Serialization`
 * `System.Data`
 * `Microsoft.CSharp`
+* `mscorlib`
+
+## Linux
+
+Mono version: `5.12.0.226`
+
+Assemblies:
+
+* `Microsoft.Build.Framework`
+* `Mono.Posix`
+* `Mono.Security`
+* `System.Configuration`
+* `System.Core`
+* `System`
+* `System.Numerics`
+* `System.Security`
+* `System.Xml`
+* `mscorlib`
