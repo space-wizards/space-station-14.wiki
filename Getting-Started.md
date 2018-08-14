@@ -44,7 +44,7 @@ To start the server, you want to launch `SS14.Server`, which you can do from you
 
 ![](https://i.imgur.com/Zo0IqjI.png)
 
-**TEMPORARY:** Right now you need to manually copy some files around. Copy the folders in `Resources/Scenes/` to `engine/SS14.Client.Godot/Scenes`. We're working on fixing this.
+**TEMPORARY:** Right now you need to manually copy some files around. Copy the folders in `Resources/Scenes/` to `engine/SS14.Client.Godot/Scenes`. We're working on fixing this. You can also symlink them if you know what that is (which works absolutely amazingly), but Windows is a horrible OS and needs admin perms for that.
 
 To run the client you have to run it through Godot. If the Godot editor is still open you can just hit run in the top right (or F5) and it should all start up. If you don't want to keep Godot open all the time you can directly launch it by invoking the executable like this: `path_to_godot_executable.exe --path C:/full/path/to/SS14.Client.Godot`
 
