@@ -6,13 +6,12 @@ First you're gonna need some software:
 
 * [Git](https://git-scm.com/) or one of the [many](https://www.sourcetreeapp.com/) [third-party](http://www.syntevo.com/smartgit/) [UIs](https://desktop.github.com/) that make it easier to use.
 * [Python 3.5 or higher](https://www.python.org/). Make sure to install it into your PATH on Windows.
-* [Mono](http://www.mono-project.com/) **x64** 5.12:
+* [Mono](http://www.mono-project.com/) **x64**.
 * A way to compile the code, your options are (all free):
-  * [Visual Studio 2017 **Community**](https://www.visualstudio.com/) on Windows. For a minimal install (Jesus it's large) you're gonna want the C# compiler, C# support, NuGet package manager, MSBuild and .NET 4.5.1 targeting components.
+  * [Visual Studio 2017 **Community**](https://www.visualstudio.com/) on Windows. For a minimal install (Jesus it's large) you're gonna want the C# compiler, C# support, NuGet package manager, MSBuild and .NET 4.5.1 and uuuh .NET 4.7.1 targeting components.
   * [Visual Studio for Mac](https://docs.microsoft.com/en-us/visualstudio/mac/) on macOS.
   * [MonoDevelop](http://www.monodevelop.com/) on Linux
   * Or if your hard drive is full or whatever, you can probably use Mono's command line compiler directly, but you'll have to be a bit tech savvy.
-* [Godot 3.0.6 **with Mono support**](https://godotengine.org/download).
 
 The only (sane) way to download the repo is through Git. **Even if you already know Git, read the section about submodule setup. Seriously.**
 
@@ -28,7 +27,7 @@ git clone https://github.com/<your username>/space-station-14-content.git
 
 ### Hook setup.
 
-We have an automatic submodule updater so you don't have to worry about running `git submodule update --init --recursive` all the damn time.
+We have an automatic submodule updater so you don't have to worry about running `git submodule update --init --recursive` all the damn time. If you *do* want to modify the engine directly however, or you want to update the submodule manually (the auto updating can be a pain), make a file called `DISABLE_SUBMODULE_AUTOUPDATE` inside the `BuildChecker/` directory.
 
 Run `RUN_THIS.py` inside the repo with Python. Preferably from a terminal too. This should take a few seconds so if it instantly stops you probably aren't using Python 3.5+ or something.
 
@@ -38,13 +37,9 @@ And with that you're done on getting the code!
 
 So, because we use Godot for the client, the first thing you need to do is open Godot. Tell it to import the `SS14.Client.Godot` project in the engine. At the bottom of the window, hit "Build Project" under the "Mono" tab.
 
-Now you can get on to compiling the client and server! Use your flavor of IDE to open the solution file `SpaceStation14Content.sln` and hit build somewhere. **Make sure you are compiling for x64, or the game won't run.**
+Now you can get on to compiling the client and server! Use your flavor of IDE to open the solution file `SpaceStation14Content.sln` and hit build somewhere. **Make sure you are compiling for x64, or the game won't run. I'm not kidding when I say that there's no way to override the default.**
 
-To start the server, you want to launch `SS14.Server`, which you can do from your IDE. If you're using VS, it's probably being dumb and trying to start `SS14.Shared` with the big green run button. To fix that you need to right click the solution at the top of the solution explorer, hit properties and make sure the startup project is set to SS14.Server like so:
-
-![](https://i.imgur.com/Zo0IqjI.png)
-
-To run the client you have to run it through Godot. If the Godot editor is still open you can just hit run in the top right (or F5) and it should all start up. If you don't want to keep Godot open all the time you can directly launch it by invoking the executable like this: `path_to_godot_executable.exe --path C:/full/path/to/SS14.Client.Godot`
+The client and server are independent projects, but both should be able to be ran directly with a big button somewhere in your IDE. Sadly though I'm pretty sure VS and such can be pretty sucky and don't support running them at the same time easily, so you'll need to execute the executables in `engine/bin/Client` and `engine/bin/Server` manually. On mac or Linux make sure to run them with `mono` from a terminal.
 
 # Contributing to Development
 
