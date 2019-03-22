@@ -1,3 +1,5 @@
+**None of this applies anymore since I stopped distributing Godot builds. Just look at the Jenkinsfile. That's all it does.**
+
 Nightlies are currently built with this commit: https://github.com/space-wizards/godot/commit/50c1e1c8739c2c713a2e7949a53fe341c9b559b0
 
 The `/home/pjbriers/builds_shared` folder on the builds server is accessible from https://builds.spacestation14.io/ss14_builds/builds_shared/ so you can see what all the files are.
