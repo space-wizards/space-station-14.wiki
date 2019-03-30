@@ -35,11 +35,9 @@ And with that you're done on getting the code!
 
 # Building & Running
 
-So, because we use Godot for the client, the first thing you need to do is open Godot. Tell it to import the `SS14.Client.Godot` project in the engine. At the bottom of the window, hit "Build Project" under the "Mono" tab.
-
 Now you can get on to compiling the client and server! Use your flavor of IDE to open the solution file `SpaceStation14Content.sln` and hit build somewhere. **Make sure you are compiling for x64, or the game won't run. I'm not kidding when I say that there's no way to override the default.**
 
-The client and server are independent projects, but both should be able to be ran directly with a big button somewhere in your IDE. Sadly though I'm pretty sure VS and such can be pretty sucky and don't support running them at the same time easily, so you'll need to execute the executables in `engine/bin/Client` and `engine/bin/Server` manually. On mac or Linux make sure to run them with `mono` from a terminal.
+The client and server are independent projects, but both should be able to be ran directly with a big button somewhere in your IDE. Sadly though I'm pretty sure VS and such can be pretty sucky and don't support running them at the same time easily, so you'll need to execute one of them in `RobustToolbox/bin/Client` and `RobustToolbox/bin/Server` manually. On mac or Linux make sure to run them with `mono` from a terminal.
 
 # Contributing to Development
 
