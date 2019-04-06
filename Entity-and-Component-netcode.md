@@ -108,7 +108,7 @@ public sealed class DooHickyComponent : SharedDooHickyComponent
 
 // CLIENT CODE
 // We use the shared component so we don't have to redefine a lot of things.
-public sealed class DooHickyComponent : Component
+public sealed class DooHickyComponent : SharedDooHickyComponent
 {
     // The property that we will be replicating.
     public bool Foo { get; set; }
