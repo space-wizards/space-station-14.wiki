@@ -1,1 +1,3 @@
-Welcome to the space-station-14-content wiki!
+# Welcome to the Space Station 14 wiki!
+
+If you are new here please read [Getting-Started]()
