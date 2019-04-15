@@ -1,5 +1,3 @@
-Hi there, I see you're interested in SS14! This is the content side of things, which is what most people will be looking for.
-
 # Getting set up.
 
 First you're gonna need some software:
@@ -35,7 +33,7 @@ And with that you're done on getting the code!
 
 # Building & Running
 
-Now you can get on to compiling the client and server! Use your flavor of IDE to open the solution file `SpaceStation14Content.sln` and hit build somewhere. **Make sure you are compiling for x64, or the game won't run. I'm not kidding when I say that there's no way to override the default.**
+Now you can get on to compiling the client and server! Use your flavor of IDE to open the solution file `SpaceStation14.sln` and hit build somewhere. **Make sure you are compiling for x64, or the game won't run. I'm not kidding when I say that there's no way to override the default.**
 
 The client and server are independent projects, but both should be able to be ran directly with a big button somewhere in your IDE. Sadly though I'm pretty sure VS and such can be pretty sucky and don't support running them at the same time easily, so you'll need to execute one of them in `RobustToolbox/bin/Client` and `RobustToolbox/bin/Server` manually. On mac or Linux make sure to run them with `mono` from a terminal.
 
@@ -43,6 +41,6 @@ The client and server are independent projects, but both should be able to be ra
 
 * [Join us on Discord](https://discord.gg/t2jac3p) or join `irc.rizon.net#spacebus`. 
 * Talk to current developers in Discord/IRC.
-* Check out the [Waffle.io board](https://waffle.io/space-wizards/space-station-14) for current work and issues.
+* Check out the [Project Board](https://github.com/space-wizards/space-station-14/projects) for current work and issues.
 * Check [Module Descriptions](https://github.com/space-wizards/space-station-14/wiki/Module-Descriptions) to get an idea of what each module does.
 * Reading through [Terms and Acronyms](https://github.com/space-wizards/space-station-14/wiki/Terms-and-Acronyms) will likely help you understand what is happening.
