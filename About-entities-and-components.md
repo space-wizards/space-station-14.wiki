@@ -1,53 +1,50 @@
 Entities and components are a big building block of the game. They make up that toolbox or that jumpsuit you can see in game.
 
-SS14 has an Entity Component System (ECS) just like modern engine engines such as Unity. This means that instead of a monolithic inheritance tree like BYOND, an entity is made up out of modular components that define what an entity does. Want an entity to have a sprite? Sprite component. Want an entity to be able to be picked up? Item component! This approach is a lot easier to manage, especially for a project like SS14.
+SS14 has entities and components just like modern engine engines such as Unity. This means that instead of a monolithic inheritance tree like BYOND, an entity is made up out of modular components that define what an entity does. Want an entity to have a sprite? Sprite component. Want an entity to be able to be picked up? Item component! This approach is a lot easier to manage, especially for a project like SS14.
 
 So how does it work?
 
-Entities (`IEntity` being the type you're dealing with) are containers for components. By default an empty entity does practically nothing (except maybe cause exceptions because of code making assumptions).
+Entities (`IEntity` being the type you're dealing with) are containers for components. By default, an empty entity always has a transform (a position in layman's terms) and metadata like name.
 
 # Prototypes
 
 Entities are always spawned though **prototypes**. Prototypes are declared using YAML files inside the `Resources/Prototypes` folder, and they're shared across client and server.
-Prototypes are a modular system, and will probably be expanded to also include things like recipes, reagents, etc..., but we're focusing on entity prototypes.
+Prototypes are a modular system, and are also used for other types of data (such as construction recipes), but we're focusing on entity prototypes here.
 
 This is the prototype used for the toolbox, at the time of writing.
 
 ```yaml
 - type: entity
-  id: Toolbox
-  name: Toolbox
+  name: "Electrical Toolbox With Handle"
+  parent: BaseItem
+  id: YellowToolboxItem
+  description: A toolbox typically stocked with electrical gear
   components:
-  - type: Transform
-  - type: Clickable
-  - type: WearableAnimatedSprite
-    sprite: player_toolbox
-    notWornSprite: toolbox_r
-
+  - type: Sprite
+    texture: Objects/Toolbox_y.png
   - type: Icon
-    icon: toolbox_r
-
-  - type: BoundingBox
-  - type: Physics
-    mass: 5
+    texture: Objects/Toolbox_y.png
+  - type: Storage
+    Capacity: 60
+  - type: Item
+    Size: 9999
 ```
 
-You'll probably want to have a basic understanding of what YAML is. I found this guide online and it seems to cover the basics: https://learn.getgrav.org/advanced/yaml. It's basically as if Python and JSON had a baby.
+You'll probably want to have a basic understanding of what YAML is. [Here's a quick crash course](https://github.com/space-wizards/space-station-14/wiki/YAML-Crash-Course). It's basically as if Python and JSON had a baby.
 
 First, a prototypes file is a list of all prototypes, so each individual prototype is an element of said list. Prototypes are just mappings at their root level.
 
 The prototype mapping contains the following important keys:
 * `type`: `entity`. The type declares the type of prototype, and in our case it's an entity prototype.
-* `id`: The in-code name of the entity, like the "type" of a class, except it's a prototype.
+* `id`: The in-code name of the entity, like the name of a class.
 * `name`: The actual IC name of the object.
-* `class`: While not shown in the example, this is the actual .NET class implementing `IEntity` that is spawned when you attempt to spawn the prototype. This is one place to write custom logic.
 * `components`: The list of components and their data.
 * `placement`: Mapping of placement properties. Not sure if these even work but they're documented anyways.
 
 The components are a list of mappings. Each entry has a `type` key, which is the actual component *type* to spawn. These types can be found by looking at the actual component definitions on the client or server, they're the `Name` property of `IComponent`. Along with the type of the component, you can also add in arbitrary data in the component's mapping, which the component can read with custom logic.
 
 Placement properties are this, no I can't provide better descriptions without digging:
-* `mode`: Appears to correspond to the class names under `SS14.Client/Placement/Modes`.
+* `mode`: Appears to correspond to the class names under `Robust.Client/Placement/Modes`.
 * `range`: Some sort of range? No idea what the unit's supposed to be.
 * `offset`: Offset added when placed or something?
 * `nodes`: Some sort of mounting point list? No clue sorry.
@@ -55,12 +52,10 @@ Placement properties are this, no I can't provide better descriptions without di
 # Entity Initialization
 
 When an entity is spawned, initialization happens like this:
-1. First, the entity is constructed.
-2. Every component is added to the entity, calling `IComponent.LoadParameters()` then `IComponent.OnAdd()` on each component.
-3. `IEntity.LoadData()` is called.
-5. `IEntity.PreInitialize()` is called.
-6. `IComponent.Initialize()` is called on every component.
-6. `IEntity.Initialize()` is called.
+1. First, the `IEntity` is made and assigned a UID.
+1. Every component is added to the entity, calling `IComponent.ExposeData()` then `IComponent.OnAdd()` per component. At this stage, other components are not guaranteed to exist. If this entity is being spawned as part of a loading map, other entities on the map *will* exist (but not their components), so you can do `GetEntity()` for them if you have their UID.
+1. `IComponent.Initialize()` is called on every component. At this stage, other components are guaranteed to exist and have data loaded, but they may not have been initialized yet.
+1. `IComponent.Startup()` is called on every component. At this stage, other components are guaranteed to have been initialized, but they may not have been started yet.
 
 # Components
 
