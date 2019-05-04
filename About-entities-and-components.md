@@ -76,7 +76,7 @@ For a component to be retrievable by `GetComponent<T>()`, it *has* to explicitly
 
 Why is this? Simple. It makes it possible to detect when these types are *overlapping*. Overlap is bad because it just causes bugs and is often a sign of bad design. If two components exist on an entity and both could be resolved by a `GetComponent<T>()` call, who would win? Will one be left in the dark and break as a result? It's too big of a can of worms.
 
-It should be noted however, `GetComponents<T>()` (**note the plural**), which iterates over every component on the entity, does **not** use these reference types and simply checks if the component implements it at a type level.
+It should be noted however, `GetAllComponents<T>()`, which iterates over every component on the entity, does **not** use these reference types and simply checks if the component implements it at a type level.
 
 How are component reference types made? Simple:
 
