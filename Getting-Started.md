@@ -1,4 +1,4 @@
-# Getting set up.
+# Getting set up
 
 First you're gonna need some software:
 
@@ -6,7 +6,7 @@ First you're gonna need some software:
 * [Python 3.5 or higher](https://www.python.org/). Make sure to install it into your PATH on Windows.
 * If you are on Linux or macOS, [Mono](http://www.mono-project.com/) **x64**.
 * A way to compile the code, your options are (all free):
-  * [Visual Studio 2017 **Community**](https://www.visualstudio.com/) on Windows. For a minimal install (Jesus it's large) you're gonna want the C# compiler, C# support, NuGet package manager, MSBuild and uuuh .NET 4.7.2 targeting components.
+  * [Visual Studio 2019 **Community**](https://www.visualstudio.com/) on Windows. For a minimal install (Jesus it's large) you're gonna want the C# compiler, C# support, NuGet package manager, MSBuild and uuuh .NET 4.7.2 targeting components.
   * [Visual Studio for Mac](https://docs.microsoft.com/en-us/visualstudio/mac/) on macOS.
   * [MonoDevelop](http://www.monodevelop.com/) on Linux
   * Or if your hard drive is full or whatever, you can probably use Mono's command line compiler directly, but you'll have to be a bit tech savvy.
@@ -23,7 +23,7 @@ git clone https://github.com/<your username>/space-station-14-content.git
 
 **Not done yet though!**
 
-### Hook setup.
+### Submodule setup
 
 We have an automatic submodule updater so you don't have to worry about running `git submodule update --init --recursive` all the damn time. If you *do* want to modify the engine directly however, or you want to update the submodule manually (the auto updating can be a pain), make a file called `DISABLE_SUBMODULE_AUTOUPDATE` inside the `BuildChecker/` directory.
 
@@ -35,7 +35,9 @@ And with that you're done on getting the code!
 
 Now you can get on to compiling the client and server! Use your flavor of IDE to open the solution file `SpaceStation14.sln` and hit build somewhere. **Make sure you are compiling for x64, or the game won't run. I'm not kidding when I say that there's no way to override the default.**
 
-The client and server are independent projects, but both should be able to be ran directly with a big button somewhere in your IDE. Sadly though I'm pretty sure VS and such can be pretty sucky and don't support running them at the same time easily, so you'll need to execute one of them in `RobustToolbox/bin/Client` and `RobustToolbox/bin/Server` manually. On mac or Linux make sure to run them with `mono` from a terminal.
+The client and server are independent projects, but both should be able to be ran directly with a big button somewhere in your IDE. In Visual Studio 2019, you can run both the server and client by right clicking the solution, then selecting `Set StartUp Projects...`. Once the menu pops up, then select `Multiple startup projects:` and set the action for `Robust.Client` and `Robust.Server` to `Start`. Once you apply the changes, just hit the big `Start` button with a green arrow next to it.
+
+On Mac or Linux run `RobustToolbox/bin/Client` and `RobustToolbox/bin/Server` with `mono` from a terminal.
 
 # Contributing to Development
 
