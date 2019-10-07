@@ -5,9 +5,6 @@
 * ### SS14.Client
     * Client-specific code such as rendering, UI, input, etc.
 
-    * #### SS14.Client.Godot
-        * "Glue" Godot project that loads the main client into Godot.
-
 * ### SS14.Server
     * Server-specific code like admin handling, player management, maps, etc.
 
