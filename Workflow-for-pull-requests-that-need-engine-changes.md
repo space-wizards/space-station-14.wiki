@@ -1,0 +1,9 @@
+The engine still has many areas to improve, so it's unavoidable that some some changes to content will require changes to the engine as well.
+
+First of all, you will need to disable submodule autoupdate. By default, the build system automatically updates the submodule (so that people who *don't* care to modify the engine don't have to manually run `git submodule update` constantly). This however gets in your way if you're trying to make changes to the engine, as it will constantly reset you to master! To disable this perhaps misguided feature, put an empty file called "`DISABLE_SUBMODULE_AUTOUPDATE`" in the `BuildChecker/` folder at the root of the project.
+
+Otherwise, it's just a regular git submodule. If you're not familiar with submodules, they act exactly like any other repo. You can add remotes, make branches, ... and of course make commits. The parent repo mostly treats the submodule as a file containing the hash of the checked out commit. (There are some behaviors that aren't quite the same, for example running a checkout on the submodule does nothing. This is quite convenient though since it avoids a lot of headaches)
+
+When making your PR, you will want to make a separate PR in the engine repo and the main repo. Just mention in your PR that it needs the engine PR to be merged first.
+
+**Do not actually commit a change to the checked out submodule commit in your PR, you should just leave it as uncommitted while you develop it.** It's a constant cause of merge conflicts. It's fine to leave your PR in a state where it fails checks until the engine PR is merged and the submodule is updated by the maintainers.
