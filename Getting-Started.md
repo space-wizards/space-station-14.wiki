@@ -39,6 +39,21 @@ The client and server are independent projects, but both should be able to be ra
 
 On Mac or Linux run `RobustToolbox/bin/Client` and `RobustToolbox/bin/Server` with `mono` from a terminal.
 
+# .NET Core 3
+
+This is for building and running with .NET Core 3 instead of Mono.
+
+1. Make sure to install the .NET Core 3 SDK
+2. Make a file called RobustToolbox/MSBuild/Robust.Custom.targets and put the following in it:
+
+```
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+  <PropertyGroup>
+    <UseNetCore>true</UseNetCore>
+  </PropertyGroup>
+</Project>
+```
+
 # Contributing to Development
 
 * [Join us on Discord](https://discord.gg/t2jac3p) or join `irc.rizon.net#spacebus`. 
