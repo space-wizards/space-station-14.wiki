@@ -46,6 +46,6 @@ For mac/Linux you can also launch them via your IDE, or just run the executables
 
 * [Join us on Discord](https://discord.gg/t2jac3p) or join `irc.rizon.net#spacebus`. 
 * Talk to current developers in Discord/IRC.
-* Check out the [Project Board](https://github.com/space-wizards/space-station-14/projects) for current work and issues.
+* Check [the list of issues](https://github.com/space-wizards/space-station-14/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc) for anything you can work on.
 * Check [Module Descriptions](https://github.com/space-wizards/space-station-14/wiki/Module-Descriptions) to get an idea of what each module does.
 * Reading through [Terms and Acronyms](https://github.com/space-wizards/space-station-14/wiki/Terms-and-Acronyms) will likely help you understand what is happening.
