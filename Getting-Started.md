@@ -5,8 +5,7 @@ First you're gonna need some software:
 * [Git](https://git-scm.com/) or one of the [many](https://www.sourcetreeapp.com/) [third-party](http://www.syntevo.com/smartgit/) [UIs](https://desktop.github.com/) that make it easier to use.
 * [Python 3.5 or higher](https://www.python.org/). Make sure to install it into your PATH on Windows.
 * [.NET Core SDK 3.0 or greater](https://dotnet.microsoft.com/download). I believe Visual Studio also installs this if you're on Windows.
-* Preferably an IDE to make programming not painfulm your o
-* A way to compile the code, your best options are (all free):
+* Preferably an IDE to make development not painful (all free):
   * [Visual Studio 2019 **Community**](https://www.visualstudio.com/) on Windows. For a minimal install (Jesus it's large) you're gonna want the C# compiler, C# support, NuGet package manager, MSBuild and uuuh .NET Core (3) SDK or something along those lines.
   * [Visual Studio for Mac](https://docs.microsoft.com/en-us/visualstudio/mac/) on macOS.
   * [MonoDevelop](http://www.monodevelop.com/) on Linux
