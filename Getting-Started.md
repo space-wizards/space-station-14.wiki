@@ -14,6 +14,8 @@ First you're gonna need some software:
 
 The only (sane) way to download the repo is through Git. **Even if you already know Git, read the section about submodule setup. Seriously.**
 
+### Clone the project
+
 If you want to contribute to this project then you need your workspace to begin with. Fork this project by hitting "Fork" button in a upper right corner. After that webpage will transfer you to page of your fork. If you chose to install a UI instead for Git directly you're on your own mostly, but search for some way to download or clone repos that takes in a URL. The URL can be shown by clicking "Clone or Download" button on your fork page. URL looks like this: `https://github.com/<your username>/space-station-14.git`
 
 If you're using git without GUI, you're gonna use the terminal. It's damn easy. If you're on Windows it probably installed a program "Git Bash". If you're on a Mac just use the built in "Terminal" app and if you're on Linux... lad. Go into a nice directory to contain the project (like `~/Documents/Projects`) and run:
@@ -36,11 +38,25 @@ And with that you're done on getting the code!
 
 Now you can get on to compiling the client and server! Use your flavor of IDE to open the solution file `SpaceStation14.sln` and hit build somewhere.
 
-**When running, you NEED to hit build solution to build the ENTIRE solution. If you just run the client or server, it won't compile the content repo and it'll fail to start/drive you insane because the code changes you're making aren't applying.**
+### Build
 
-The client and server are independent projects, but both should be able to be ran directly with a big button somewhere in your IDE. In Visual Studio 2019, you can run both the server and client by right clicking the solution, then selecting `Set StartUp Projects...`. Once the menu pops up, then select `Multiple startup projects:` and set the action for `Robust.Client` and `Robust.Server` to `Start`. Once you apply the changes, just hit the big `Start` button with a green arrow next to it.
+**Before running, you NEED to hit build solution to build the ENTIRE solution.** If you just run the client or server, it won't compile the content repo and it'll fail to start/drive you insane because the code changes you're making aren't applying.
 
-For mac/Linux you can also launch them via your IDE, or just run the executables `RobustToolbox/{Client,Server}/Robust.{Client,Server}` directly. 
+### Run
+
+***Always build the project before running.***
+
+The client and server are independent projects, but both should be able to be ran directly with a big button somewhere in your IDE.
+
+#### Mac/Linux
+
+For Mac/Linux you can also launch them via your IDE, or just run the executables `RobustToolbox/Client/Robust.Client` and `RobustToolbox/Server/Robust.Server` directly.
+
+#### Visual Studio 2019
+
+In Visual Studio 2019, you can run both the server and client by right clicking the solution, then selecting `Set StartUp Projects...`. Once the menu pops up, then select `Multiple startup projects:` and set the action for `Robust.Client` and `Robust.Server` to `Start`. Once you apply the changes, just hit the big `Start` button with a green arrow next to it.
+
+To always build before running, go to Options and change `Projects and Solutions/Build and Run` `On Run, when projects are out of date` to `Always build`
 
 # Contributing to Development
 
