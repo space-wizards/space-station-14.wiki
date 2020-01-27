@@ -51,5 +51,14 @@ Indeed, stencil parameters are independent from the shader `kind`.
 The options are:
 
 * `ref`: The reference to compare / write as passed to the second parameter of `glStencilFunc`.
-* `ref`: The reference to compare / write as passed to the second parameter of `glStencilFunc`.
-* `ref`: The reference to compare / write as passed to the second parameter of `glStencilFunc`.
+  * Default is 0.
+* `op`: The operation to apply to the stencil buffer if the stencil test passes. You can only set the op on pass (`glStencilOp`'s third parameter).
+  * Options are `Keep`, `Zero`, `Replace`, `IncrementClamp`, `IncrementWrap`, `DecrementClamp`, `DecrementWrap`, `Invert`
+  * Default is `Keep`.
+* `func`: The comparison function to use to see if the test passes. (`glStencilFunc`'s first parameter).
+  * Options are `Always`, `Never`, `Less`, `LessOrEqual`, `Greater`, `GreaterOrEqual`, `NotEqual`, `Equal`.
+  * Default is `Always`.
+* `readMask`: Mask to use when reading from the stencil buffer (`glStencilFunc`'s third parameter).
+  * Default is all 1's
+* `writeMask`: Mask to use when writing to the stencil buffer (`glStencilMask`'s parameter).
+  * Default is all 1's
