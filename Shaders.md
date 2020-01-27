@@ -29,3 +29,27 @@ For example, the `unshaded` prototype used for computer displays:
 `source` allows you to load shaders from source code. The source code used here is Godot's shading language, which you can read about [here](https://godot.readthedocs.io/en/3.0/tutorials/shading/shading_language.html).
 
 `source` has one property, `path`, the path to a file containing the actual source code. Right now I settled on `.gdsl` for the file extension of these shaders.
+
+## Stencil Test Parameters
+
+Shader support stencil operations. This is an advanced rendering feature that can be useful for some things if you know what you're doing. The feature closely mimics the stencil parameters as exposed by OpenGL (and far as I can tell, Vulkan too). See [The OpenGL wiki](https://www.khronos.org/opengl/wiki/Stencil_Test) if you need a reference.
+
+Stencil parameters are defined in a separate `stencil` object. As an example:
+
+```yml
+- type: shader
+  id: stencilDraw
+  kind: canvas
+  stencil:
+    ref: 1
+    op: Keep
+    func: NotEqual
+```
+
+Indeed, stencil parameters are independent from the shader `kind`.
+
+The options are:
+
+* `ref`: The reference to compare / write as passed to the second parameter of `glStencilFunc`.
+* `ref`: The reference to compare / write as passed to the second parameter of `glStencilFunc`.
+* `ref`: The reference to compare / write as passed to the second parameter of `glStencilFunc`.
