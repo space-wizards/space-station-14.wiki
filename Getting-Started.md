@@ -54,9 +54,9 @@ For Mac/Linux you can also launch them via your IDE, or just run the executables
 
 #### Visual Studio 2019
 
-In Visual Studio 2019, you can run both the server and client by right clicking the solution, then selecting `Set StartUp Projects...`. Once the menu pops up, then select `Multiple startup projects:` and set the action for `Robust.Client` and `Robust.Server` to `Start`. Once you apply the changes, just hit the big `Start` button with a green arrow next to it.
+In Visual Studio 2019, you can run both the server and client by right clicking the solution, then selecting `Set StartUp Projects...`. Once the menu pops up, then select `Multiple startup projects:` and set the action for `Content.Client` and `Content.Server` to `Start`. Once you apply the changes, just hit the big `Start` button with a green arrow next to it.
 
-To always build before running, go to Options and change `Projects and Solutions/Build and Run` `On Run, when projects are out of date` to `Always build`
+Note: If you're having problems with the program not getting built right, you may need to set always build before running. Go to Options `Projects and Solutions/Build and Run` and change `On Run, when projects are out of date` to `Always build`
 
 # Contributing to Development
 
