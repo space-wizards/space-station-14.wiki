@@ -1,6 +1,6 @@
 ## Welcome to the Space Station 14 wiki!
 
-**We're moving our wiki into [HackMD](https://hackmd.io/@ss14), go check it**
+**We're moving our wiki into [HackMD](https://hackmd.io/@ss14/docs), go check it**
 
 Welcome! If you are here I hope you will help us working on the next generation of 2D spacemen.
 
