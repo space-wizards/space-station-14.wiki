@@ -1,1 +1,1 @@
-Footer
+![](https://cdn.discordapp.com/attachments/311537926376783886/680561595310800898/wiggle.gif)
