@@ -1,1 +1,1 @@
-![](https://cdn.discordapp.com/attachments/311537926376783886/680561595310800898/wiggle.gif)
+![](https://cdn.discordapp.com/attachments/311537926376783886/680561595310800898/wiggle.gif) Github Wiki is gone ![](https://cdn.discordapp.com/attachments/311537926376783886/680561595310800898/wiggle.gif)
